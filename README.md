@@ -49,6 +49,3 @@ cd frontend
 npm run dev
 ```
 
-## Deployment (Vercel + Render)
-- **Backend + PostgreSQL 16**: Deploy using [render.yaml](render.yaml) (set `CORS_ORIGINS` to your Vercel URL).
-- **Frontend**: Deploy `frontend/` to Vercel with `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api/v1`; SPA routing is configured in [frontend/vercel.json](frontend/vercel.json).
