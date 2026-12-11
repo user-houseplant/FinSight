@@ -1,0 +1,42 @@
+{
+  "validation_strategy": "4-fold Rolling Walk-Forward (30-day out-of-sample test horizons on 540-day ledger)",
+  "series_days": 540,
+  "winning_model": "HybridRecurringXGBoost",
+  "models": [
+    {
+      "model_name": "HybridRecurringXGBoost",
+      "daily_expense_mae": 517.81,
+      "daily_expense_rmse": 723.83,
+      "weekly_expense_smape": 18.04,
+      "balance_30d_mae": 3286.61
+    },
+    {
+      "model_name": "XGBoostDirect",
+      "daily_expense_mae": 756.01,
+      "daily_expense_rmse": 1139.3,
+      "weekly_expense_smape": 19.3,
+      "balance_30d_mae": 4445.53
+    },
+    {
+      "model_name": "SARIMAX",
+      "daily_expense_mae": 2902.98,
+      "daily_expense_rmse": 5406.68,
+      "weekly_expense_smape": 55.87,
+      "balance_30d_mae": 22491.44
+    },
+    {
+      "model_name": "MovingAverageBaseline",
+      "daily_expense_mae": 3446.67,
+      "daily_expense_rmse": 6041.89,
+      "weekly_expense_smape": 89.75,
+      "balance_30d_mae": 25434.89
+    },
+    {
+      "model_name": "HoltWintersETS",
+      "daily_expense_mae": 3582.07,
+      "daily_expense_rmse": 6198.13,
+      "weekly_expense_smape": 89.21,
+      "balance_30d_mae": 28648.6
+    }
+  ]
+}
