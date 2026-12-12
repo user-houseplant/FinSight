@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.core.config import Settings
 from app.core.database import Base, get_db
 from app.main import app
 from app.services.seed_categories import seed_system_categories
@@ -196,3 +197,10 @@ def test_system_categories_seeded(client: TestClient) -> None:
     assert res.status_code == 200
     slugs = {item["slug"] for item in res.json()}
     assert {"salary-income", "rent-housing", "food-dining", "transfers"}.issubset(slugs)
+
+
+def test_postgres_url_scheme_normalization() -> None:
+    s1 = Settings(database_url="postgres://user:pass@host:5432/db")
+    assert s1.database_url == "postgresql+psycopg://user:pass@host:5432/db"
+    s2 = Settings(database_url="postgresql://user:pass@host:5432/db")
+    assert s2.database_url == "postgresql+psycopg://user:pass@host:5432/db"

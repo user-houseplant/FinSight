@@ -35,7 +35,7 @@ def _set_refresh_cookie(response: Response, refresh_token: str) -> None:
         key=REFRESH_COOKIE_NAME,
         value=refresh_token,
         httponly=True,
-        samesite="lax",
+        samesite="none" if settings.cookie_secure else "lax",
         secure=settings.cookie_secure,
         max_age=settings.jwt_refresh_expire_days * 24 * 60 * 60,
         path=f"{settings.api_v1_prefix}/auth",
@@ -137,6 +137,9 @@ def logout(response: Response) -> None:
     settings = get_settings()
     response.delete_cookie(
         key=REFRESH_COOKIE_NAME,
+        httponly=True,
+        samesite="none" if settings.cookie_secure else "lax",
+        secure=settings.cookie_secure,
         path=f"{settings.api_v1_prefix}/auth",
     )
 
